@@ -42,7 +42,8 @@ function App(){
  const remote=useRef(false);
 
  useEffect(()=>{
-   const socket=new WebSocket(`${import.meta.env.VITE_WS_URL||"ws://localhost:4000"}/collab?room=demo`);
+   const socketUrl=import.meta.env.VITE_WS_URL||`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}`;
+   const socket=new WebSocket(`${socketUrl}/collab?room=demo`);
    socket.binaryType="arraybuffer"; ws.current=socket;
    socket.onopen=()=>setConnected(true);
    socket.onclose=()=>setConnected(false);

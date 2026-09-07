@@ -3,13 +3,12 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: collabx
-      POSTGRES_PASSWORD: collabx
-      POSTGRES_DB: collabx
-    ports: ["5432:5432"]
+      POSTGRES_USER: ${POSTGRES_USER:-collabx}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-before-deploy}
+      POSTGRES_DB: ${POSTGRES_DB:-collabx}
     volumes: [collabx_pg:/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U collabx"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -17,7 +16,6 @@ services:
   redis:
     image: redis:7-alpine
     restart: unless-stopped
-    ports: ["6379:6379"]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -28,10 +26,17 @@ services:
     build: ./apps/api
     restart: unless-stopped
     environment:
+      NODE_ENV: production
       PORT: 4000
-      DATABASE_URL: postgresql://collabx:collabx@postgres:5432/collabx
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-collabx}:${POSTGRES_PASSWORD:-change-me-before-deploy}@postgres:5432/${POSTGRES_DB:-collabx}
       REDIS_URL: redis://redis:6379
     ports: ["4000:4000"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:4000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     depends_on:
       postgres:
         condition: service_healthy
@@ -42,12 +47,12 @@ services:
     build: ./apps/web
     restart: unless-stopped
     environment:
-      VITE_API_URL: http://localhost:4000
-      VITE_WS_URL: ws://localhost:4000
+      VITE_API_URL: ${VITE_API_URL:-}
+      VITE_WS_URL: ${VITE_WS_URL:-}
     ports: ["5173:5173"]
     depends_on:
       api:
-        condition: service_started
+        condition: service_healthy
 
 volumes:
   collabx_pg:
