@@ -28,6 +28,12 @@ Production images are built by Compose. The API runs from compiled TypeScript an
 
 Open two browser tabs to the same demo room and edit the file.
 
+## Deploy online
+
+The repository includes a Render Blueprint in [render.yaml](render.yaml). In Render, choose **New > Blueprint**, connect this GitHub repository, and apply the Blueprint. It provisions the web app, API, PostgreSQL, and Redis. Update `CORS_ORIGIN` if you use a custom domain.
+
+GitHub Pages is also configured for the frontend. Enable **Settings > Pages > Source: GitHub Actions**, then add a repository variable named `VITE_WS_URL` containing the public WebSocket URL for the deployed API, such as `wss://collabx-api.onrender.com`. Each push to `main` publishes the frontend at `https://harsh0675.github.io/-CollabX/`.
+
 ## GitHub upload
 
 From this directory, create an empty GitHub repository and then run:
