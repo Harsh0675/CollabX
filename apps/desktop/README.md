@@ -1,0 +1,1 @@
+# CollabX Desktop\n\nTauri shell target for Windows, macOS and Linux. Reuse the CollabX API and WebSocket protocol.\n

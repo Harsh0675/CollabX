@@ -1,0 +1,1 @@
+# CollabX Mobile\n\nReact Native target for Android and iOS. Reuse the shared API and collaboration protocol.\n

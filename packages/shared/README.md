@@ -1,0 +1,1 @@
+# Shared contracts\n\nReserved for shared TypeScript models, validation schemas and API/collaboration protocol types.\n
