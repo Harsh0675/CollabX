@@ -14,8 +14,6 @@ docker compose up --build
 
 Open [http://localhost:5173](http://localhost:5173).
 API health: [http://localhost:4000/health](http://localhost:4000/health)
-API health: http://localhost:4000/health
-
 
 ## Local development
 
@@ -32,7 +30,7 @@ Open two browser tabs to the same demo room and edit the file.
 
 The repository includes a Render Blueprint in [render.yaml](render.yaml). In Render, choose **New > Blueprint**, connect this GitHub repository, and apply the Blueprint. It provisions the web app, API, PostgreSQL, and Redis. Update `CORS_ORIGIN` if you use a custom domain.
 
-GitHub Pages is also configured for the frontend. Enable **Settings > Pages > Source: GitHub Actions**, then add a repository variable named `VITE_WS_URL` containing the public WebSocket URL for the deployed API, such as `wss://collabx-api.onrender.com`. Each push to `main` publishes the frontend at `https://harsh0675.github.io/-CollabX/`.
+GitHub Pages deployment for the frontend is optional and off by default. To turn it on: set **Settings > Pages > Source** to **GitHub Actions**, then add two repository variables: `ENABLE_PAGES` = `true`, and `VITE_WS_URL` = the public WebSocket URL of the deployed API (such as `wss://collabx-api.onrender.com`). The next push to `main` publishes the frontend at `https://harsh0675.github.io/CollabX/`.
 
 ## GitHub upload
 

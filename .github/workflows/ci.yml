@@ -48,7 +48,7 @@ jobs:
 
   deploy-pages:
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ENABLE_PAGES == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -67,7 +67,7 @@ jobs:
       - name: Build web app
         working-directory: apps/web
         env:
-          VITE_BASE_PATH: /-CollabX/
+          VITE_BASE_PATH: /CollabX/
           VITE_WS_URL: ${{ vars.VITE_WS_URL }}
         run: npm run build
       - name: Configure Pages
